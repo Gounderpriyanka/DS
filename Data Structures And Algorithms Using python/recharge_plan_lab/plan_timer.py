@@ -4,7 +4,7 @@
 #  time each call with `time.perf_counter()`, and print a table of n and seconds taken. 
 # Constraint: Do not use the built-in `sum()`.
 
-import random
+'''import random
 import time
 
 def total_price(prices):
@@ -27,7 +27,7 @@ for n in [1000,2000,4000]:
 
     elapsed = end - start
 
-    print(n,"     ",elapsed)
+    print(n,"     ",elapsed)'''
 
 # task 2.Add a function `count_pairs(prices, target)` to 'plan_timer.py' that uses two nested loops
 #  to count pairs of different plans whose prices add up to exactly 1000.
@@ -35,7 +35,7 @@ for n in [1000,2000,4000]:
 #  how many times bigger it is than the previous row's time.
 
 
-def count_pairs(prices, target):
+'''def count_pairs(prices, target):
     count = 0
 
     for i in range(len(prices)):
@@ -71,10 +71,38 @@ for n in [1000, 2000, 4000]:
     else:
         print(n, "     ", elapsed, "        ", elapsed / previous_time)
 
-    previous_time = elapsed
+    previous_time = elapsed'''
 
  #Task 3.Add a function `first_above(prices, limit)` that returns the position of the first price 
  # above the limit, or -1. On a list of 200000 random prices, time it for the best case 
  # (limit 0, so the first item matches) and the worst case (limit 5000, so nothing matches),
  #  and print both times with 6 decimal places. Hint: the f-string format `{value:.6f}` prints 6 decimals.
+
+import random
+import time
+
+def first_above(prices, limit):
+    for i in range(len(prices)):
+        if prices[i] > limit:
+            return i
+    return -1
+
+prices = [random.randint(1, 5000) for _ in range(200000)]
+
+start = time.perf_counter()
+first_above(prices, 0)
+best_time = time.perf_counter() - start
+
+start = time.perf_counter()
+first_above(prices, 5000)
+worst_time = time.perf_counter() - start
+
+print(f"Best case time: {best_time:.6f} seconds")
+print(f"Worst case time: {worst_time:.6f} seconds")
+
+
+# 4.Finish 'plan_timer.py' by adding `plan_at(prices, index)` that returns one price by position, 
+# then print one final table with the labels O(1), O(n) and O(n²) beside the measured times of `plan_at`,
+#  `total_price` and `count_pairs` on a list of 2000 prices. Run the file, paste the output as a comment
+#  at the end and push the updated folder to 'dsa_python_portfolio'.
 
