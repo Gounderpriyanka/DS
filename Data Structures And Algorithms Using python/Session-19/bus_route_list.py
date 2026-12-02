@@ -4,7 +4,7 @@
 #  Add 5 Ahmedabad stops of your choice, then print the head's stop name and the name of the stop after it.
 
 
-l1 = ["Maninagar","Kalupur","Lal Darwaja","Paldi","Nehrunagar"]
+'''l1 = ["Maninagar","Kalupur","Lal Darwaja","Paldi","Nehrunagar"]
 
 class node:
     def __init__(self,data):
@@ -33,7 +33,8 @@ route.add_stop("Kalpur")
 route.add_stop("Lal darwaja")
 
 print("First route:",route.head.data)
-print("Second route:",route.head.next.data)
+
+print("Second route:",route.head.next.data)'''
 
 #2.Add `display_route()` to `BusRoute` that prints the stops as 'A -> B -> C -> END' by traversing from the
 #  head, and `count_stops()` that returns the number of nodes. For an empty route, print 'No stops yet'
@@ -41,3 +42,46 @@ print("Second route:",route.head.next.data)
 
 
 
+class node:
+    def __init__(self,data):
+        self.data = data
+        self.next = None
+
+class busroute:
+    def __init__(self):
+        self.head = None
+        
+
+    def add_stops(self,stop_name):
+        new_node = node(stop_name)
+
+        if self.head == None:
+            self.head = new_node
+        else:
+            current = self.head
+
+            while current.next:
+                current = current.next
+            current.next = new_node
+
+    def display_route(self):
+        if self.head is None:
+            print("No stop !")
+            return
+        current = self.head
+        while current:
+            print(current.stop_name, end=" -> ")
+            current = current.next
+        print("End")
+    def
+obj1 = busroute()
+obj1.add_stops("a")
+obj1.add_stops("b")
+obj1.add_stops("c")
+obj1.add_stops("d")
+
+
+
+
+        
+        
