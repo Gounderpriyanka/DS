@@ -70,7 +70,7 @@ print("Total Leaves: ",value.count_leaves(value))'''
 #  Test 'Final' (0), 'Semi 2' (1), a team name (2) and a name not in the bracket (-1), 
 # and print the tree height (2).
 
-class TreeNode:
+'''class TreeNode:
     def __init__(self,value):
         self.value = value
         self.left = None
@@ -138,7 +138,7 @@ print("Tree Height: ",value.height(value))
 print("Tree depth: ",value.depth_of(value,"Team A"))
 print("Tree depth: ",value.depth_of(value,"Team x"))
 print("Tree depth: ",value.depth_of(value,"Final"))
-
+'''
 
 
 # Task 4.Finish 'quiz_bracket_tree.py' with `build_bracket(teams)` that recursively builds a bracket
@@ -158,3 +158,27 @@ teams = [
     "West Indies"
 ]
 
+class TreeNode:
+    def __init__(self,root):
+        root = root
+        self.left = None
+        self.right = None
+
+def built_brackets(team):
+        if len(team) == 1:
+            return TreeNode(team[0])
+
+        mid_num = len(team)//2
+
+        left_half = team[:mid_num]
+        right_half = team[mid_num:]
+
+        root = TreeNode("Match")
+        
+
+        root.left = built_brackets(left_half)
+        root.right = built_brackets(right_half)
+
+        return root
+
+built_brackets(teams)
