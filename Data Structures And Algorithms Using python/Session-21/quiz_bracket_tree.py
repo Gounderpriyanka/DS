@@ -46,10 +46,6 @@ print("Left most Team:",value.left.left.value)'''
             return 1
         return self.count_leaves(node.left) + self.count_leaves(node.right)
 
-            
-
-
-
 value = TreeNode("Final")
 value.left = TreeNode("Semi 1")
 value.right = TreeNode("Semi 2")
@@ -113,13 +109,6 @@ print("Total Leaves: ",value.count_leaves(value))'''
         else:
             return -1
 
-
-    
-
-            
-
-
-
 value = TreeNode("Final")
 value.left = TreeNode("Semi 1")
 value.right = TreeNode("Semi 2")
@@ -160,9 +149,11 @@ teams = [
 
 class TreeNode:
     def __init__(self,root):
-        root = root
+        self.root = root
         self.left = None
         self.right = None
+
+
 
 def built_brackets(team):
         if len(team) == 1:
@@ -181,4 +172,25 @@ def built_brackets(team):
 
         return root
 
+def Total_Leaves(root):
+         if root is None:
+              return 0
+         if root.left is None and root.right is None:
+              return 1
+         return Total_Leaves(root.left) + Total_Leaves(root.right)
+
+def Total_Nodes(root):
+      if root is None:
+            return 0
+      return 1 + Total_Nodes(root.left) + Total_Nodes(root.right)
+
+def Height(root):
+      if root is None:
+            return -1
+      return 1 + max(Height(root.left),Height(root.right))
+
+
 built_brackets(teams)
+print("Total Leaves:",Total_Leaves(built_brackets(teams)))
+print("Total Node:",Total_Nodes(built_brackets(teams)))
+print("Height: ",Height(built_brackets(teams)))
