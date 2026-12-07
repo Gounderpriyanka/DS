@@ -73,7 +73,7 @@ class busroute:
             print(current.stop_name, end=" -> ")
             current = current.next
         print("End")
-    def
+    
 obj1 = busroute()
 obj1.add_stops("a")
 obj1.add_stops("b")
