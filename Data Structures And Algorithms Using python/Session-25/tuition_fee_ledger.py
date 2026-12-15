@@ -39,3 +39,25 @@ print(range_total(prefix,1,30))
 print(range_total(prefix,8,14))
 print(range_total(prefix,15,15))
 print(range_total(prefix,20,10))
+
+# Task 3.Create a ledger of 20000 days and 5000 random day ranges. Time answering all ranges once with a
+#  loop that adds each day, and once with `range_total`, then print both times and confirm both give 
+# the same grand total of answers. Constraint: Build the prefix list once, outside the timed query loop.
+
+days = []
+for i in range(1,20001):
+    days.append(random.randint(500,5000))
+
+total_sum = 0
+
+for i in days:   #55070090
+    total_sum+=i
+
+print(total_sum)  # prefix sum  (prefix = prefix[i-1] + arr[i])
+
+
+range_total = sum()
+
+
+
+
