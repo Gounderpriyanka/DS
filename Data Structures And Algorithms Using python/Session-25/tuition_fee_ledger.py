@@ -22,6 +22,20 @@ prefix[0] = 0
 for i in range (1,len(Daily_fees)):
     prefix[i] = prefix[i-1] + Daily_fees[i]
 
-print(Daily_fees[:7])
+# print(Daily_fees[:7])
 
-print(prefix[:7])
+# print(prefix[:7])
+
+
+#Task 2. Add `range_total(prefix, first_day, last_day)` that returns the total collected from first_day to last_day
+#  (1-based, both included) using one subtraction. Print 'Invalid range' if first_day is below 1, last_day
+#  is above 30 or first_day is bigger than last_day. Test days 1 to 30, 8 to 14, 15 to 15 and 20 to 10.
+
+def range_total(prefix,first_day,last_day):
+    if first_day < 1 or last_day > 30 or first_day > last_day:
+        return "Invalid Range"
+    return prefix[last_day] - prefix[first_day-1]
+print(range_total(prefix,1,30))
+print(range_total(prefix,8,14))
+print(range_total(prefix,15,15))
+print(range_total(prefix,20,10))
