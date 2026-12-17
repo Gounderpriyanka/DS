@@ -6,6 +6,7 @@
 
 
 import random
+import time 
 random.seed(21)
 
 
@@ -45,18 +46,26 @@ print(range_total(prefix,20,10))
 # the same grand total of answers. Constraint: Build the prefix list once, outside the timed query loop.
 
 days = []
-for i in range(1,20001):
+for i in range(1,20000):
     days.append(random.randint(500,5000))
 
-total_sum = 0
+total_sum = [0]
 
 for i in days:   #55070090
-    total_sum+=i
+    total_sum.append(total_sum[-1]+i)
 
 print(total_sum)  # prefix sum  (prefix = prefix[i-1] + arr[i])
 
 
-range_total = sum()
+random_ranges = []
+for i in range(1,5000):
+    L = random.randint(0,19999)
+    R = random.randint(L,19999)
+    random_ranges.append((L,R))
+
+
+
+
 
 
 
