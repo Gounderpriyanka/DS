@@ -106,3 +106,5 @@ print(f"Worst case time: {worst_time:.6f} seconds")
 #  `total_price` and `count_pairs` on a list of 2000 prices. Run the file, paste the output as a comment
 #  at the end and push the updated folder to 'dsa_python_portfolio'.
 
+def plan_at(prices,index):
+    
